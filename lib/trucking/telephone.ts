@@ -99,17 +99,17 @@ export async function controlled(fields: Record<string, string>) {
   const j = r as Job,
     v = voice();
   if (j.phase === "hotel_call") {
-    v.pause({ length: 7 });
+    v.pause({ length: 11 });
     v.say(
       j.profile.hotel === 1 || j.profile.trailer > 53
         ? "No. We cannot accommodate that trailer tonight."
-        : "Yes. One room, full tractor trailer parking, eighty nine dollars total with breakfast.",
+        : "We have one room with tractor trailer parking for eighty nine dollars total including breakfast.",
     );
     v.pause({ length: 4 });
   } else if (j.driver === number()) {
-    v.pause({ length: 14 });
+    v.pause({ length: 19 });
     v.play({ digits: "1" });
-    v.pause({ length: 8 });
+    v.pause({ length: 14 });
     v.play({ digits: "2" });
     v.pause({ length: 4 });
   } else return null;
@@ -178,13 +178,13 @@ export async function legRequest(req: Request, id: string, step: string) {
     v.gather({
       input: ["speech"],
       action: hook(id, "hotel-answer"),
-      speechTimeout: "auto",
-      timeout: 12,
+      speechTimeout: "2",
+      timeout: 14,
       actionOnEmptyResult: true,
     }).say(
-      "I'm Whisper, an AI dispatcher calling the demo front desk. One room tonight and space for a " +
+      "This is Whisper AI dispatch. Do you have a room tonight with parking for a " +
         j.profile.trailer +
-        " foot trailer attached to the tractor? What's the total price?",
+        " foot trailer and tractor, and what is the total price?",
     );
   } else if (step === "hotel-answer" && j.phase === "hotel_call") {
     const answer = interpretAnswer(f.SpeechResult || "");
