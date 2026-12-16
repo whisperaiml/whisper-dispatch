@@ -42,6 +42,7 @@ export const slots: Slot[] = [
 ];
 export type Line = { by: "driver" | "agent"; text: string };
 export type Desk = {
+  trucking?: import("./trucking/catalog").Trip;
   revision: number;
   booking: string | null;
   offer: string | null;

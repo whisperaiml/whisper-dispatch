@@ -1,3 +1,6 @@
+import { controlled } from "../../../lib/trucking/telephone";
+import { setCaller } from "../../../lib/trucking/jobs";
+import { db } from "../../../lib/store";
 import twilio from "twilio";
 import { claim } from "../../../lib/store";
 import { signed, relayOrigin } from "../../../lib/auth";
@@ -21,6 +24,8 @@ export async function POST(req: Request) {
     !/^CA[a-f0-9]{32}$/i.test(fields.CallSid)
   )
     return blocked();
+  const hotelResponse = await controlled(fields);
+  if (hotelResponse) return hotelResponse;
   const xml = new twilio.twiml.VoiceResponse();
   if (!fields.Digits) {
     xml
@@ -41,13 +46,21 @@ export async function POST(req: Request) {
       xml.say(
         "That code is no longer available. Please get a new one from your dashboard and call back.",
       );
-    else
+    else {
+      const [desk] = await db(
+        "select id,data from dispatch_desks where ticket=$1",
+        [ticket],
+      );
+      if (desk?.data.trucking) await setCaller(desk.id, fields.From || "");
       xml.connect().conversationRelay({
         url: relayOrigin() + "/relay/" + ticket,
         interruptible: "speech",
-        welcomeGreeting: "Whisper Dispatch. What's happening at your stop?",
+        welcomeGreeting: desk?.data.trucking
+          ? "Whisper trucking dispatch. Where are you headed, and what do you need tonight?"
+          : "Whisper Dispatch. What's happening at your stop?",
         language: "en-US",
       });
+    }
   }
   return new Response(xml.toString(), {
     headers: { "Content-Type": "text/xml", "Cache-Control": "no-store" },

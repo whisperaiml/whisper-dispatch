@@ -1,3 +1,6 @@
+import { hotelTurn } from "../../../lib/trucking/intake";
+import { createJob } from "../../../lib/trucking/jobs";
+import { dial } from "../../../lib/trucking/telephone";
 import { db, connect, disconnect, save, uuid } from "../../../lib/store";
 import { signed, relayOrigin } from "../../../lib/auth";
 import { turn, parse, type Intent, type Desk } from "../../../lib/dispatch";
@@ -46,6 +49,23 @@ export async function POST(req: Request) {
   }
   if (typeof b.speech !== "string" || !b.speech.trim() || b.speech.length > 400)
     return bad(400);
+  if (prev.trucking) {
+    const next = hotelTurn(
+      prev,
+      b.speech,
+      typeof b.hotelQuestion === "string" ? b.hotelQuestion : undefined,
+    );
+    next.active = true;
+    if (!(await save(row.id, prev.revision, next, key))) return bad(409);
+    if (
+      next.trucking?.phase === "working" &&
+      prev.trucking.phase !== "working"
+    ) {
+      const task = await createJob(row.id, next.trucking, false);
+      await dial(task, "hotel");
+    }
+    return Response.json({ data: next });
+  }
   const q: Intent = b.intent ?? parse(b.speech);
   if (
     ![

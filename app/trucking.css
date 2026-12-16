@@ -1,0 +1,678 @@
+.td {
+  --deep: #182f35;
+  --green: #166e62;
+  --hot: #c94817;
+  --line: #d8e0dc;
+  background: #f3f5f2;
+  color: #162e34;
+  min-height: 100vh;
+}
+.td .inner {
+  width: min(1320px, 94%);
+  margin: auto;
+}
+.tdhead {
+  background: var(--deep);
+  color: #fff;
+  border: 0;
+}
+.tdhead .inner,
+.wordmark,
+.headright,
+.brandmark,
+.topactions,
+.lightbtn,
+.accentbtn,
+.cardhead,
+.headicon,
+.expand,
+.maplabel,
+.mapstats small,
+.smallhead,
+.smallhead span,
+.driver,
+.driverbottom,
+.driverbottom span,
+.tickethead,
+.quote,
+.tabs,
+.bookedbox,
+.simactions,
+.parking,
+.tdfooter,
+.event,
+.hotelrow,
+.drivercard .smallhead button {
+  display: flex;
+  align-items: center;
+}
+.tdhead .inner {
+  height: 64px;
+  gap: 21px;
+}
+.wordmark {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  gap: 5px;
+}
+.wordmark b {
+  color: #ff9667;
+}
+.brandmark {
+  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  background: #2b484b;
+  color: #ff9968;
+  margin-right: 6px;
+}
+.branddivision {
+  border-left: 1px solid #456063;
+  padding-left: 20px;
+  font-size: 13px;
+  color: #d0dcd9;
+}
+.headright {
+  margin-left: auto;
+  gap: 8px;
+  font-size: 12px;
+}
+.led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7ce5ae;
+}
+.led.gray {
+  background: #b3beb9;
+}
+.av,
+.avatar {
+  display: grid;
+  place-items: center;
+  background: #d8e7dc;
+  color: #365b4e;
+  font-weight: 800;
+}
+.av {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-left: 14px;
+}
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 0 23px;
+}
+.overline,
+.tickethead > span,
+.hotelnum,
+.shield,
+.access,
+.mapstats small,
+.driverbottom strong {
+  font-family: "IBM Plex Mono", monospace;
+}
+.overline {
+  font-size: 10px;
+  color: #536f6b;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+}
+.td h1 {
+  font-size: 37px;
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+  margin: 5px 0 6px;
+}
+.td p {
+  color: #60716e;
+}
+.intro p {
+  font-size: 14px;
+}
+.topactions {
+  gap: 10px;
+}
+.lightbtn,
+.accentbtn,
+.simulate {
+  gap: 8px;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-weight: 750;
+  font-size: 13px;
+}
+.lightbtn {
+  border: 1px solid #c8d3ce;
+  background: #fff;
+}
+.accentbtn {
+  background: var(--hot);
+  color: #fff;
+}
+.truckgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(315px, 0.9fr);
+  gap: 20px;
+}
+.leftstack,
+.rightstack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.surface {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px #18302c05;
+}
+.cardhead {
+  padding: 16px 20px;
+  gap: 11px;
+}
+.headicon,
+.expand {
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 9px;
+  background: #e9f2ed;
+  color: #35786a;
+}
+.warm {
+  background: #fdefe4;
+  color: #b45427;
+}
+.cardhead h2,
+.driver h2 {
+  font-size: 18px;
+  letter-spacing: -0.55px;
+}
+.cardhead p,
+.driver p {
+  font-size: 12px;
+}
+.expand {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  background: white;
+  color: #435751;
+  width: 31px;
+  height: 31px;
+}
+.mapbox {
+  position: relative;
+}
+.truckmap {
+  height: clamp(230px, 27vh, 350px);
+  background: #e3ebe0;
+  z-index: 0;
+}
+.maplabel {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: white;
+  padding: 5px 10px;
+  border: 1px solid #cbdad0;
+  box-shadow: 0 2px 5px #15282012;
+  border-radius: 7px;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.shield {
+  font-size: 10px;
+  border-radius: 3px 3px 7px 7px;
+  background: #375d85;
+  border-top: 3px solid #be684c;
+  color: white;
+  padding: 0 3px;
+}
+.waypoint {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 2px solid #294b44;
+  border-radius: 100%;
+  color: #224c44;
+  font:
+    700 13px "IBM Plex Mono",
+    monospace;
+  box-shadow: 0 1px 5px #22342a45;
+}
+.waypoint.chosen {
+  background: #c85224;
+  color: white;
+  border-color: white;
+}
+.waypoint.unit {
+  background: #176b5c;
+  color: white;
+  border-color: white;
+}
+.waypoint.unit span {
+  transform: rotate(185deg);
+}
+.mapstats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 14px 0;
+}
+.mapstats > div {
+  padding: 0 18px;
+  border-right: 1px solid var(--line);
+}
+.mapstats > div:last-child {
+  border: 0;
+}
+.mapstats small {
+  color: #6c7975;
+  font-size: 10px;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.mapstats small svg {
+  width: 14px;
+  height: 14px;
+}
+.mapstats b {
+  display: block;
+  font-size: 15px;
+}
+.mapstats em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 550;
+  color: #5c6b65;
+}
+.hotelrow {
+  border-top: 1px solid #e5eae6;
+  padding: 0 16px;
+  gap: 8px;
+}
+.hotelrow.selected {
+  background: #f1f8f3;
+  border-left: 3px solid #267a62;
+  padding-left: 13px;
+}
+.hotelrow > button {
+  flex: 1;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+}
+.hotelnum {
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  width: 28px;
+  height: 30px;
+  background: #eaf0ec;
+  border: 1px solid #cfdbd1;
+  font-size: 12px;
+}
+.selected .hotelnum {
+  background: #1a6d5b;
+  color: white;
+  border-color: #1a6d5b;
+}
+.hotelrow strong {
+  font-size: 14px;
+  display: block;
+}
+.hotelrow small {
+  display: block;
+  color: #677a70;
+  font-weight: 500;
+  font-size: 11px;
+}
+.parking {
+  font-size: 10px;
+  font-weight: 600;
+  gap: 4px;
+  color: #216b52;
+  margin-top: 3px;
+}
+.unknown {
+  color: #67716d;
+}
+.hotelrow .distance {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 13px;
+  text-align: right;
+}
+.hotelrow > a {
+  padding: 8px;
+  color: #6e7e76;
+}
+.footnote {
+  border-top: 1px solid var(--line);
+  padding: 9px 18px;
+  color: #758079;
+  font-size: 10px;
+}
+.drivercard {
+  padding: 16px 20px;
+}
+.smallhead,
+.driverbottom,
+.tickethead,
+.quote {
+  justify-content: space-between;
+}
+.smallhead span,
+.smallhead button,
+.driverbottom span {
+  gap: 6px;
+}
+.smallhead {
+  font-weight: 700;
+  font-size: 13px;
+}
+.smallhead button {
+  color: #49695d;
+  font-size: 11px;
+}
+.driver {
+  padding: 16px 0;
+  gap: 12px;
+}
+.avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.driverbottom {
+  border-top: 1px solid #e2e7e2;
+  padding-top: 12px;
+  font-size: 12px;
+}
+.driverbottom strong {
+  font-size: 11px;
+  color: #426356;
+}
+.taskbody {
+  margin: 0 17px 15px;
+  background: #f7f8f4;
+  border: 1px solid #dde5dc;
+  border-radius: 10px;
+  padding: 14px;
+}
+.tickethead {
+  font-size: 10px;
+  color: #6a726c;
+}
+.tickethead > span {
+  letter-spacing: 1px;
+}
+.tickethead b {
+  background: #f7e9d3;
+  color: #855920;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.taskbody h3 {
+  margin: 9px 0 5px;
+  font-size: 18px;
+}
+.taskbody p {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.quote {
+  font-size: 12px;
+  margin: 14px 0;
+  padding-top: 11px;
+  border-top: 1px dashed #ced8ce;
+}
+.quote b {
+  color: #30594b;
+}
+.simulate {
+  width: 100%;
+  background: white;
+  border: 1px solid #bdcec3;
+  justify-content: center;
+  color: #235e4e;
+  font-size: 12px;
+  padding: 9px;
+}
+.tabs {
+  border-block: 1px solid var(--line);
+  gap: 20px;
+  padding: 0 18px;
+}
+.tabs button {
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
+  color: #64766b;
+  font-size: 12px;
+}
+.tabs .sel {
+  border-color: #22775f;
+  color: #185242;
+}
+.activity {
+  padding: 14px 19px;
+  max-height: 208px;
+  overflow: auto;
+}
+.quiet {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.event {
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  padding: 6px 0;
+}
+.event i {
+  margin-top: 5px;
+  width: 8px;
+  height: 8px;
+  background: #268369;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.event small,
+.line b {
+  display: block;
+  color: #6b7970;
+  font-size: 10px;
+}
+.line {
+  margin: 6px 0;
+  font-size: 12px;
+}
+.bookedbox {
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #205b44;
+  margin-bottom: 12px;
+}
+.bookedbox a,
+.linkbtn {
+  color: #20755b;
+  text-decoration: underline;
+}
+.td footer {
+  font-size: 11px;
+}
+.tdshade {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: #142f33a8;
+  display: grid;
+  place-items: center;
+  padding: 15px;
+}
+.tdmodal {
+  width: min(440px, 100%);
+  border-radius: 15px;
+  background: white;
+  padding: 26px;
+  position: relative;
+}
+.tdmodal.large {
+  width: min(1100px, 94vw);
+}
+.tdmodal.large .truckmap {
+  height: 65vh;
+  margin-top: 16px;
+}
+.tdmodal h2 {
+  font-size: 24px;
+  margin: 10px 0;
+}
+.tdmodal p {
+  line-height: 1.65;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.tdmodal small {
+  font-size: 11px;
+  color: #68756b;
+}
+.tdmodal label {
+  font-size: 12px;
+  margin: 12px 0;
+  font-weight: 650;
+}
+.tdmodal select,
+.tdmodal input {
+  border: 1px solid #c9d6cc;
+  background: white;
+  border-radius: 6px;
+  padding: 7px;
+  width: 100%;
+  display: block;
+  margin-top: 5px;
+}
+.tdmodal .x {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+.access {
+  font-size: 28px;
+  text-align: center;
+  background: #eef5ed;
+  padding: 16px;
+  border-radius: 8px;
+  margin: 10px 0;
+  color: #24624f;
+}
+.phone {
+  font-size: 23px;
+  font-weight: 750;
+  color: #c64d1d;
+}
+.warn {
+  padding: 10px;
+  background: #fff1df;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.pending {
+  display: grid;
+  place-items: center;
+  color: #65776d;
+}
+.simactions {
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .truckgrid {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 12px;
+  }
+  .mapstats > div {
+    padding: 0 9px;
+  }
+  .mapstats em {
+    display: block;
+  }
+  .intro {
+    gap: 10px;
+  }
+  .topactions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lightbtn {
+    justify-content: center;
+  }
+  .td h1 {
+    font-size: 31px;
+  }
+}
+@media (max-width: 680px) {
+  .td .inner {
+    width: 92%;
+  }
+  .tdhead .inner {
+    height: 56px;
+    gap: 10px;
+  }
+  .branddivision,
+  .headright .av {
+    display: none;
+  }
+  .intro {
+    display: block;
+    padding: 20px 0 16px;
+  }
+  .intro p {
+    font-size: 12px;
+  }
+  .topactions {
+    flex-direction: row;
+    margin-top: 15px;
+  }
+  .truckgrid {
+    display: flex;
+    flex-direction: column;
+  }
+  .drivercard {
+    order: 2;
+  }
+  .mapstats b {
+    font-size: 12px;
+  }
+  .mapstats small {
+    font-size: 9px;
+  }
+  .mapstats em {
+    display: inline;
+    font-size: 10px;
+  }
+  .td footer {
+    gap: 6px;
+  }
+  .truckmap {
+    height: 210px;
+  }
+  .cardhead {
+    padding: 12px 15px;
+  }
+  .tdmodal {
+    max-height: 90vh;
+    overflow: auto;
+  }
+}

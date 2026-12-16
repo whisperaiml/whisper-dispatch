@@ -54,6 +54,36 @@ export async function interpret(
   signal: AbortSignal,
 ) {
   const local = parse(speech);
+  if (desk.trucking) {
+    if (confirms(speech) || local.action === "cancel")
+      return { intent: local, source: "Policy" };
+    try {
+      const response = await ai.chat.completions.create(
+        {
+          model,
+          temperature: 0,
+          max_tokens: 12,
+          messages: [
+            {
+              role: "system",
+              content:
+                "Classify this truck driver's request into exactly one word. time = distance, drive time or detour; parking = asks about trailer space; price = asks about cost; options = compare nearby hotels; other = anything else including stating location, trailer length or budget. Output one word only.",
+            },
+            { role: "user", content: speech },
+          ],
+        },
+        { signal: AbortSignal.any([signal, AbortSignal.timeout(2200)]) },
+      );
+      const hotelQuestion = response.choices[0]?.message.content
+        ?.toLowerCase()
+        .trim()
+        .replace(/[.!]/g, "");
+      return { intent: local, hotelQuestion, source: gpu ? "GPU" : "OpenAI" };
+    } catch (e) {
+      if (signal.aborted) throw e;
+      return { intent: local, source: "Fallback" };
+    }
+  }
   const fallback = { intent: local, source: "Fallback" };
   if (confirms(speech) || local.action === "cancel")
     return { ...fallback, source: "Policy" };
