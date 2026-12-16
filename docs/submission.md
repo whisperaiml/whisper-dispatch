@@ -1,25 +1,23 @@
-## A locked door, a moving route
+## Why we built it
 
-A delivery driver arrives at stop 4821. The building is locked. Dispatch suggests tomorrow, but halfway through the answer the customer calls back. They can receive the package today after four. Can a voice agent drop its first suggestion, check the route and save the corrected time without making the driver start over?
+A truck driver with 45 minutes left on shift needs two things at the same exit: a room and somewhere to keep a tractor with its 53-foot trailer. “Truck parking” on a hotel listing doesn't tell the driver whether the whole rig fits tonight. A dispatcher can check while the driver keeps moving.
 
-## What Whisper AiML does
+## What the driver can do
 
-Call the dispatcher, interrupt it, ask what the detour costs in minutes, and approve a new time. The demo gives each caller an isolated fictional route. In the recorded call the dispatcher replaces a 9 AM offer with 4:30 PM, adds six minutes, waits for the driver's approval and reads back the saved booking.
+Call Whisper AiML, tell it where you are on westbound I-70 in Ohio, and give it your remaining drive time. It checks the route against your vehicle and company budget. Ask how far the hotel is or which other properties list truck parking. Give permission for two calls, then hang up.
+
+Whisper calls a controlled front desk, identifies itself as AI, asks about the room and complete rig, and requests the exact total on the keypad. It calls the driver back with the result. The driver hears the price before approving or declining. A confirmed demo reservation appears on the dispatch map with directions. Sending those directions by text requires separate permission.
 
 ## How it works
 
-Twilio answers the call, collects a one-use keypad code, then connects ConversationRelay to a Node.js WebSocket service. Twilio handles speech recognition, interruption events and text-to-speech. Qwen3 4B Instruct runs on an RTX 4070 Ti in Windows Subsystem for Linux. It helps select dispatch tools. TypeScript checks spoken constraints against seeded availability and detour times. A separate confirmation step controls writes to Neon PostgreSQL. A Next.js dashboard on Vercel shows what the dispatcher heard, proposed and committed.
+Twilio ConversationRelay handles streaming speech, turn-taking and interruptions on the driver call. A Node.js WebSocket service on our Windows/WSL GPU host connects to Ollama. The Next.js dispatcher combines vehicle and travel constraints with sourced property listings and precomputed road routes. Twilio Programmable Voice places the hotel call and callback. PostgreSQL tracks each call, quote and decision so a duplicate webhook cannot book twice.
 
-## What was hard
+## What we learned on the phone
 
-A driver can interrupt while the model is working or while the phone is already playing the answer. The relay aborts stale inference and discards the old offer. The database checks a session lease and a revision on every change. A stale or duplicate confirmation cannot overwrite a newer decision.
+A hotel can answer “yes” before giving the details. We tested that case: Whisper closed the request without a booking when it couldn't confirm the room and parking. Another test transcribed $89 as $99. We changed the front-desk workflow to collect the exact total on the keypad. Room, rig space, budget and driver approval must all be satisfied before the demo reservation is saved.
 
-A cold model also exceeded the call's response budget. Preloading the model helped. A limited fallback parser covers common phrases during an inference outage. The dashboard distinguishes model inference time from the full time the caller waits for speech.
+## Try it
 
-## Try the call
+Open the dispatch console and select **Call dispatcher**. Dial **+1 (346) 603-5383**, enter the one-time code, and say “I'm westbound in Ohio. I need a room with parking for my tractor and trailer.” Confirm the profile and authorize both calls. Hang up and answer the callback. To test the budget limit without placing a call, set the budget below $89 and use **Try browser walkthrough**.
 
-Open the dispatch console, select **Call dispatcher**, dial **+1 346 603 5383** and enter the displayed code. Say “I'm at delivery 4821 and the building is locked.” Interrupt with “Actually, they can receive it after four today.” Confirm, then call again with a fresh code from the same browser to check the status. Use fictional details only.
-
-## What we built for this hackathon
-
-The voice workflow, interruption handling, GPU bridge, transaction checks and dashboard are new for this entry. The video pairs audio from a real Twilio call by a scripted synthetic driver with a replay of its captured dashboard events. The next step is to compare response times across accents and noisy delivery environments.
+The pilot covers three starting locations and three real Springfield properties. Road estimates and advertised amenities come from public sources. The front desk, nightly availability, rates and reservations are simulated. The controlled demo number plays distinct roles so judges can repeat the workflow without contacting a hotel.

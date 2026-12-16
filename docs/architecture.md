@@ -1,18 +1,12 @@
-# How an interruption changes a delivery
+# Three calls for one overnight stop
 
-```mermaid
-flowchart LR
-  Driver -->|telephone| Twilio
-  Twilio -->|signed webhook and keypad input| Web[Next.js on Vercel]
-  Twilio <-->|ConversationRelay WSS| Relay[Node on Windows WSL]
-  Relay <-->|streamed tool selection| Model[Ollama on RTX 4070 Ti]
-  Relay <-->|HTTPS session| Web
-  Web <-->|conditional writes| DB[(Neon PostgreSQL)]
-  Browser <-->|paired dashboard| Web
-```
+1. **Driver intake.** A browser session pairs with an inbound call through a one-use keypad code. ConversationRelay handles recognition, synthesis and interruption events. A WebSocket service on the WSL voice host sends utterances and tool suggestions to the dispatcher. The driver can correct location, remaining drive time, trailer length or budget before approving the verification call and callback.
+2. **Property search.** The app checks three sourced listings around Springfield, Ohio, against the selected westbound origin and remaining drive time. Cached OSRM route geometry and estimates drive the map. Two listings advertise truck parking. Overnight availability requires a separate check.
+3. **Front desk.** A PostgreSQL job records consent. Twilio calls the dedicated demo number and enters the job's routing code. The dispatcher identifies itself as AI and asks the simulated front desk about a room and the entire rig. When both are available, the front desk confirms its total in whole dollars on the keypad. Missing information closes the verification without an offer.
+4. **Driver callback.** Twilio calls the original caller. A price above budget or unsuitable parking prevents booking. The driver approves a qualified offer by voice or keypad. PostgreSQL commits the demo reservation once. Directions are available on the dashboard and can be sent in an optional text after separate consent.
 
-The driver enters a single-use code from the dashboard. Twilio handles recognition, speech synthesis and turn-taking. The Node service cancels unfinished inference when the driver interrupts. It sends the partial spoken sentence back for display and invalidates the previous offer. A model suggests a read tool. Application code checks explicit times, reads fictional capacity and supplies the spoken answer. Only a separate clear confirmation can commit the current proposal. PostgreSQL checks both the call lease and revision in a single update. Duplicate or stale turns cannot overwrite newer changes.
+The Next.js application runs on Vercel. The dedicated HTTPS tunnel carries ConversationRelay WebSocket traffic into Windows/WSL. Ollama serves Qwen3 4B Instruct privately on the RTX 4070 Ti. The dispatcher has a limited text parser for model timeouts. The original delivery rescheduling scenario remains at [/delivery](https://whisper-dispatch.vercel.app/delivery).
 
-The example is a fixed demo day with one private delivery per browser. Detours are seeded travel times. There is no live mapping provider. On inference timeout a limited rule-based parser takes over. The app labels fallback, policy decisions, simulation and model results separately. Inference milliseconds exclude telephony and synthesis. The voice server logs prompt-to-send time. Neither measures when the caller first hears audio.
+The browser walkthrough uses the same application states and a simulated desk. The telephone path uses real Twilio calls. Business listings and road geometry are real. Vehicle, inventory, pricing and reservations are demonstration data. Road estimates use ordinary driving routes and exclude live traffic, truck clearances and turn restrictions.
 
-See [ConversationRelay events](https://www.twilio.com/docs/voice/conversationrelay/websocket-messages) and [Twilio request validation](https://www.twilio.com/docs/usage/security).
+[View the architecture diagram](dispatch-architecture.svg) · [Twilio ConversationRelay](https://www.twilio.com/docs/voice/conversationrelay) · [Twilio Gather](https://www.twilio.com/docs/voice/twiml/gather) · [OSRM routing](https://project-osrm.org/docs/v5.24.0/api/#route-service)

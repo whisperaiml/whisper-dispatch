@@ -8,7 +8,7 @@ if (!origin || !/^https:\/\/[\w.-]+$|^http:\/\/127\.0\.0\.1:\d+$/.test(origin))
 const server = createServer((req, res) => {
   if (req.url === "/health") {
     res.setHeader("Content-Type", "application/json");
-    res.end('{"service":"whisper-dispatch"}');
+    res.end('{"service":"whisper-dispatch","workflows":["delivery","trucking"]}');
   } else {
     res.writeHead(404);
     res.end();

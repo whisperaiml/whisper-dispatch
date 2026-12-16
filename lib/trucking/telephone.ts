@@ -146,7 +146,18 @@ export function offer(j: Job) {
 }
 export async function legRequest(req: Request, id: string, step: string) {
   const f = await verify(req);
-  if (!["hotel", "hotel-answer", "hotel-price", "hotel-status", "driver", "driver-decision", "driver-text", "driver-status"].includes(step))
+  if (
+    ![
+      "hotel",
+      "hotel-answer",
+      "hotel-price",
+      "hotel-status",
+      "driver",
+      "driver-decision",
+      "driver-text",
+      "driver-status",
+    ].includes(step)
+  )
     return new Response(null, { status: 404 });
   if (!f || !uuid(id)) return new Response(null, { status: 403 });
   const j = await job(id);
@@ -196,24 +207,46 @@ export async function legRequest(req: Request, id: string, step: string) {
     const answer = interpretAnswer(f.SpeechResult || "");
     if (answer.room && answer.parking) {
       const result = await db(
-        "update truck_jobs set room=true,parking=true where id=$1 and phase='hotel_call' returning id", [id]
+        "update truck_jobs set room=true,parking=true where id=$1 and phase='hotel_call' returning id",
+        [id],
       );
       if (result.length) {
         v.gather({
-          input: ["dtmf"], finishOnKey: "#", timeout: 14,
-          action: hook(id, "hotel-price"), actionOnEmptyResult: true
-        }).say("Please confirm the total in whole dollars on your keypad, then press pound.");
+          input: ["dtmf"],
+          finishOnKey: "#",
+          timeout: 14,
+          action: hook(id, "hotel-price"),
+          actionOnEmptyResult: true,
+        }).say(
+          "Please confirm the total in whole dollars on your keypad, then press pound.",
+        );
       }
     } else {
-      const result = await transition(id, ["hotel_call"], "unavailable", "Demo front desk could not confirm room and rig space");
+      const result = await transition(
+        id,
+        ["hotel_call"],
+        "unavailable",
+        "Demo front desk could not confirm room and rig space",
+      );
       if (result) await dial(result, "driver");
       v.say("Thank you. Goodbye.");
     }
-  } else if (step === "hotel-price" && j.phase === "hotel_call" && j.room && j.parking) {
+  } else if (
+    step === "hotel-price" &&
+    j.phase === "hotel_call" &&
+    j.room &&
+    j.parking
+  ) {
     const quote = /^\d{1,3}$/.test(f.Digits || "") ? Number(f.Digits) : 0;
-    const result = await transition(id, ["hotel_call"], quote ? "verified" : "unavailable",
-      quote ? "Demo front desk confirmed room, rig space and $" + quote + " total" : "Front desk did not confirm an exact total",
-      quote ? {quote} : {});
+    const result = await transition(
+      id,
+      ["hotel_call"],
+      quote ? "verified" : "unavailable",
+      quote
+        ? "Demo front desk confirmed room, rig space and $" + quote + " total"
+        : "Front desk did not confirm an exact total",
+      quote ? { quote } : {},
+    );
     if (result) await dial(result, "driver");
     v.say("Thank you. Goodbye.");
   } else if (step === "driver" && j.phase === "callback") {
