@@ -8,3 +8,4 @@ node_modules
 .data
 .DS_Store
 next-env.d.ts
+*.mp4

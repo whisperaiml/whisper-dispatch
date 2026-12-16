@@ -42,14 +42,12 @@ export async function POST(req: Request) {
         "That code is no longer available. Please get a new one from your dashboard and call back.",
       );
     else
-      xml
-        .connect()
-        .conversationRelay({
-          url: relayOrigin() + "/relay/" + ticket,
-          interruptible: "speech",
-          welcomeGreeting: "Whisper Dispatch. What's happening at your stop?",
-          language: "en-US",
-        });
+      xml.connect().conversationRelay({
+        url: relayOrigin() + "/relay/" + ticket,
+        interruptible: "speech",
+        welcomeGreeting: "Whisper Dispatch. What's happening at your stop?",
+        language: "en-US",
+      });
   }
   return new Response(xml.toString(), {
     headers: { "Content-Type": "text/xml", "Cache-Control": "no-store" },
