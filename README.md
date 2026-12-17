@@ -1,6 +1,6 @@
 # Whisper AiML — The Trucking Dispatcher
 
-[Open the dispatch console](https://whisper-dispatch.vercel.app) · [MIT license](LICENSE) · [Architecture](docs/architecture.md)
+[Open the dispatch console](https://whisper-dispatch.vercel.app) · [Watch the three-call demo](https://youtu.be/eGhqb54N5Mo) · [MIT license](LICENSE) · [Architecture](docs/architecture.md)
 
 A driver on westbound I-70 needs a room tonight and somewhere to park a tractor with a 53-foot trailer. Whisper finds a reachable option, calls a controlled front desk, and calls the driver back with room availability, rig space and the exact total. The driver gets the final say.
 
