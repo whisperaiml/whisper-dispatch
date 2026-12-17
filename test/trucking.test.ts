@@ -44,3 +44,12 @@ test("two distinct approvals, a verified quote and budget checks gate the reserv
     } as Job),
   );
 });
+
+test("a driver asking about space for the rig hears the parking evidence before consenting", () => {
+  const d = hotelTurn(fresh(), "Do they have space for my rig?", "other");
+  assert.match(
+    d.lines.at(-1)!.text,
+    /Truck parking listed.+front-desk confirmation/i,
+  );
+  assert.equal(d.trucking?.phase, "intake");
+});

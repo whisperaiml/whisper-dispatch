@@ -62,28 +62,33 @@ export function hotelTurn(prev: Desk, speech: string, question?: string): Desk {
     /^(how|which|what|can you tell|do they|does it|is there|is it|are there|tell me|compare|any other)/i.test(
       q.trim(),
     );
+  const rigSpace =
+    /\b(?:space|room) for (?:my |the |our )?(?:whole |full )?(?:rig|truck|semi|trailer)\b|\bfit (?:my |the |our )?(?:rig|truck|semi|trailer)\b/.test(
+      q,
+    );
+  const topic = rigSpace ? "parking" : question;
   if (
     asking &&
     !changed &&
     t.phase !== "working" &&
-    (["time", "parking", "price", "options"].includes(question || "") ||
+    (["time", "parking", "price", "options"].includes(topic || "") ||
       /time|far|long|park|cost|price|other|hotel options/.test(q))
   ) {
     const dist = route(t.origin, t.hotel);
     const answer =
-      question === "time" || /far|long|drive time/.test(q)
+      topic === "time" || /far|long|drive time/.test(q)
         ? hotels[t.hotel].short +
           " is about " +
           dist.minutes +
           " minutes and " +
           dist.miles +
           " miles away."
-        : question === "options" || /other|compare/.test(q)
+        : topic === "options" || /other|compare/.test(q)
           ? hotels
               .filter((_, i) => eligible(t.origin, t.minutes, i))
               .map((h) => h.short)
               .join(" and ") + " list truck parking in your window."
-          : question === "price" || /cost|price/.test(q)
+          : topic === "price" || /cost|price/.test(q)
             ? "The total needs a front-desk quote. Your budget is " +
               t.budget +
               " dollars."
